@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Mixbook - ISFODOSU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Un gris claro para el fondo */
+        }
+        .isfodosu-blue {
+            background-color: #004d99; /* Azul institucional */
+        }
+        .isfodosu-green {
+            background-color: #4CAF50; /* Verde institucional */
+        }
+        .text-isfodosu-blue {
+            color: #004d99;
+        }
+        .text-isfodosu-green {
+            color: #4CAF50;
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: none;
+        }
+        .justify-text {
+            text-align: justify;
+            hyphens: auto;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #004d99;
+            width: 40px;
+            height: 40px;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+        @-webkit-keyframes spin {
+            0% { -webkit-transform: rotate(0deg); }
+            100% { -webkit-transform: rotate(360deg); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Style for generated content list */
+        #content-output ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        #content-output ul ul {
+            list-style-type: circle;
+            margin-left: 40px;
+        }
+        #content-output ul ul ul {
+            list-style-type: square;
+            margin-left: 60px;
+        }
+        #content-output li {
+            margin-bottom: 8px;
+        }
+        #content-output p, #content-output h4 {
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body class="leading-relaxed">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 isfodosu-blue text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Tutorial Mixbook</h1>
+            <div class="hidden md:flex space-x-6 font-semibold">
+                <a href="#introduccion" class="hover:text-gray-300 transition-colors">Introducción</a>
+                <a href="#registro" class="hover:text-gray-300 transition-colors">Registro</a>
+                <a href="#creacion" class="hover:text-gray-300 transition-colors">Creación</a>
+                <a href="#edicion" class="hover:text-gray-300 transition-colors">Edición</a>
+                <a href="#compartir" class="hover:text-gray-300 transition-colors">Compartir</a>
+                <a href="#generador-contenido" class="hover:text-gray-300 transition-colors">Generador de Contenido</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="isfodosu-green text-white py-20 text-center shadow-lg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Tutorial de Libro Electrónico</h2>
+            <p class="text-xl md:text-2xl">Utilizando la herramienta web Mixbook</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+
+        <!-- Introduction Section -->
+        <section id="introduccion" class="mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg card">
+                <h3 class="text-3xl font-bold text-isfodosu-blue mb-6 border-b-2 border-isfodosu-green pb-2">Introducción</h3>
+                <p class="text-gray-700 mb-4 justify-text">
+                    Este tutorial muestra de manera detallada los procedimientos para desarrollar un libro electrónico utilizando la herramienta web **Mixbook**. Es una herramienta gratuita que solo requiere registro.
+                </p>
+                <h4 class="text-2xl font-semibold text-isfodosu-green mb-2">¿Qué es Mixbook?</h4>
+                <p class="text-gray-700 justify-text">
+                    Es un software en la web que permite la realización sencilla de narrativa digital. Se pueden preparar libros electrónicos, tarjetas, calendarios y más.
+                </p>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registro" class="mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg card">
+                <h3 class="text-3xl font-bold text-isfodosu-blue mb-6 border-b-2 border-isfodosu-green pb-2">Registro</h3>
+                <ol class="list-decimal list-inside space-y-4 text-lg text-gray-700">
+                    <li>Acceda a <a href="https://www.mixbook.com" target="_blank" class="text-isfodosu-green hover:underline font-bold">www.mixbook.com</a></li>
+                    <li>Haga clic en <span class="font-bold text-isfodosu-blue">"Login"</span>.</li>
+                    <li>Como no se ha registrado, haga clic en la opción <span class="font-bold text-isfodosu-blue">"Sign Up Now"</span>.</li>
+                    <li>Complete los datos que se solicitan y luego haga clic en <span class="font-bold text-isfodosu-blue">"Sign Up"</span>.</li>
+                </ol>
+                <p class="mt-4 text-gray-600 italic">¡Con estos pasos estará registrado y listo para empezar a crear!</p>
+            </div>
+        </section>
+
+        <!-- Creation Section -->
+        <section id="creacion" class="mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg card">
+                <h3 class="text-3xl font-bold text-isfodosu-blue mb-6 border-b-2 border-isfodosu-green pb-2">Creación de un libro</h3>
+                <ol class="list-decimal list-inside space-y-4 text-lg text-gray-700">
+                    <li>Haga clic en <span class="font-bold text-isfodosu-blue">"Create"</span>.</li>
+                    <li>Complete el título, descripción, y seleccione la categoría "Education" o "Nature".</li>
+                    <li>Haga clic en <span class="font-bold text-isfodosu-blue">"Create Mixbook"</span>.</li>
+                    <li>Seleccione el tamaño del libro y un tema o plantilla.</li>
+                </ol>
+                <div class="mt-8">
+                    <h4 class="text-2xl font-semibold text-isfodosu-green mb-2">Elementos del entorno de trabajo</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>**Inserción de Texto:** Haga clic en <span class="font-bold">"Add Text"</span>.</li>
+                        <li>**Subir Imágenes:** Haga clic en <span class="font-bold">"Add Photos"</span> y seleccione las imágenes de su computador.</li>
+                        <li>**Inserción de Imágenes:** Arrastre las imágenes desde el repositorio a la página del libro.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editing Section -->
+        <section id="edicion" class="mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg card">
+                <h3 class="text-3xl font-bold text-isfodosu-blue mb-6 border-b-2 border-isfodosu-green pb-2">Edición y Guardado</h3>
+                <p class="text-gray-700 mb-4 justify-text">
+                    Para continuar un trabajo, es crucial saber cómo editar su libro.
+                </p>
+                <ol class="list-decimal list-inside space-y-4 text-lg text-gray-700">
+                    <li>Haga clic en <span class="font-bold text-isfodosu-blue">"My Projects"</span>.</li>
+                    <li>Haga clic en <span class="font-bold text-isfodosu-blue">"Edit"</span> que se encuentra a la derecha o debajo del libro.</li>
+                </ol>
+                <div class="mt-8">
+                    <h4 class="text-2xl font-semibold text-isfodosu-green mb-2">Opciones Importantes</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>**Guardar:** Haga clic en el botón <span class="font-bold">"Save"</span> para guardar su trabajo.</li>
+                        <li>**Vista Previa:** Haga clic en <span class="font-bold">"Preview"</span> para ver una vista preliminar de su libro.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sharing Section -->
+        <section id="compartir" class="mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg card">
+                <h3 class="text-3xl font-bold text-isfodosu-blue mb-6 border-b-2 border-isfodosu-green pb-2">Compartir su Libro</h3>
+                <p class="text-gray-700 mb-4 justify-text">
+                    Una de las acciones más importantes es compartir sus producciones. Mixbook ofrece tres opciones:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                    <li>Visible para todo el mundo.</li>
+                    <li>Solo visible para amigos en Mixbook.</li>
+                    <li>Visible para las personas que usted invite.</li>
+                </ul>
+                <div class="mt-8">
+                    <h4 class="text-2xl font-semibold text-isfodosu-green mb-2">Pasos para compartir</h4>
+                    <ol class="list-decimal list-inside space-y-4 text-lg text-gray-700">
+                        <li>Haga clic en <span class="font-bold">"Settings"</span>.</li>
+                        <li>Haga clic en <span class="font-bold">"Choose Options"</span>.</li>
+                        <li>Seleccione la opción de visibilidad deseada.</li>
+                    </ol>
+                    <p class="mt-4 text-gray-600 italic">
+                        La forma más sencilla de compartir es enviar directamente la URL del libro por correo electrónico.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Interactive Content Generation Section -->
+        <section id="generador-contenido" class="mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg card">
+                <h3 class="text-3xl font-bold text-isfodosu-blue mb-6 border-b-2 border-isfodosu-green pb-2">Generador de Contenido</h3>
+                <p class="text-gray-700 mb-6 justify-text">
+                    Seleccione un área de conocimiento y escriba un tema para generar un esquema de libro detallado con capítulos, temas y subtemas, o use el botón de búsqueda para obtener información sobre un tema.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4 mb-4">
+                    <div class="flex-1 w-full">
+                        <label for="knowledge-area" class="block text-gray-700 text-sm font-semibold mb-2">Area de Conocimiento o Asignatura:</label>
+                        <select id="knowledge-area" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-isfodosu-green">
+                            <option value="" selected disabled>Seleccione el área que desea consultar</option>
+                            <option value="ciencias_naturales">Ciencias Naturales</option>
+                            <option value="ciencias_sociales">Ciencias Sociales</option>
+                            <option value="educacion">Educación</option>
+                            <option value="geografia">Geografía</option>
+                            <option value="historia_dominicana">Historia Dominicana</option>
+                            <option value="literatura_espanola">Literatura Española</option>
+                            <option value="matematicas">Matemáticas</option>
+                            <option value="neurociencia">Neurociencia</option>
+                            <option value="psicologia">Psicología</option>
+                            <option value="tecnologia_educativa">Tecnología Educativa</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <label for="book-topic" class="block text-gray-700 text-sm font-semibold mb-2">Tema Específico del Libro:</label>
+                    <input type="text" id="book-topic" placeholder="Ej: La tecnología en el aprendizaje a distancia" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-isfodosu-green">
+                </div>
+                
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-8">
+                    <button id="generate-btn" class="flex-1 px-6 py-3 bg-isfodosu-green text-white rounded-lg font-semibold hover:bg-opacity-90 transition-colors">
+                        Generar Contenido
+                    </button>
+                    <button id="search-btn" class="flex-1 px-6 py-3 isfodosu-blue text-white rounded-lg font-semibold hover:bg-opacity-90 transition-colors">
+                        Buscar
+                    </button>
+                </div>
+                
+                <!-- Loading and Content Display Area -->
+                <div id="loading-spinner" class="hidden flex justify-center items-center py-10">
+                    <div class="loader"></div>
+                </div>
+
+                <div id="content-output" class="bg-gray-50 p-6 rounded-lg border border-gray-200 justify-text mt-8">
+                    <p class="text-gray-500 italic text-center">
+                        El contenido de tu libro aparecerá aquí.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="isfodosu-blue text-white py-8 text-center">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 Tutorial Mixbook. Creado para ISFODOSU. ¡Éxitos y a empezar a crear y compartir!</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button onclick="scrollToTop()" class="scroll-to-top isfodosu-green text-white p-3 rounded-full shadow-lg hover:bg-opacity-80 transition-opacity">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <script>
+        // Scroll to top functionality
+        const scrollToTopBtn = document.querySelector('.scroll-to-top');
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                scrollToTopBtn.style.display = "block";
+            } else {
+                scrollToTopBtn.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // --- Interactive Content Generator Logic ---
+        const generateBtn = document.getElementById('generate-btn');
+        const searchBtn = document.getElementById('search-btn');
+        const knowledgeAreaSelect = document.getElementById('knowledge-area');
+        const bookTopicInput = document.getElementById('book-topic');
+        const contentOutputDiv = document.getElementById('content-output');
+        const loadingSpinner = document.getElementById('loading-spinner');
+
+        // Function to handle exponential backoff for API calls
+        async function fetchWithExponentialBackoff(url, options, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429) { // 429 is Too Many Requests
+                        return response;
+                    }
+                } catch (error) {
+                    // Do not log the error for retries
+                }
+                await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+            }
+            throw new Error('API call failed after multiple retries.');
+        }
+
+        // --- UPDATED: Function to format the plain text content into HTML ---
+        function formatGeneratedContent(text) {
+            let html = '';
+            const lines = text.split('\n');
+            let ulStack = [];
+
+            lines.forEach(line => {
+                // First, convert markdown-style bold into <strong> tags
+                let processedLine = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                
+                let trimmedLine = processedLine.trim();
+                if (trimmedLine.length === 0) return;
+
+                // Close lists if indentation decreases
+                let indentLevel = Math.floor(line.match(/^ */)[0].length / 2);
+                while (ulStack.length > indentLevel) {
+                    html += ulStack.pop();
+                }
+
+                // Check for headings
+                if (trimmedLine.match(/^(Introducción|Capítulo|Tema|Subtema|Conclusión)/i) || (trimmedLine.length > 0 && trimmedLine.slice(-1) === ':')) {
+                    // Remove any remaining stray asterisks from the heading
+                    let cleanHeading = trimmedLine.replace(/\*/g, '');
+                    html += `<h4 class="font-bold text-gray-800 mt-4">${cleanHeading}</h4>`;
+                    while (ulStack.length > 0) html += ulStack.pop(); // Reset list for new section
+                
+                // Check for list items (viñetas)
+                } else if (trimmedLine.startsWith('•') || trimmedLine.startsWith('-') || trimmedLine.startsWith('*')) {
+                    // Ensure a list is open at the current indentation level
+                    while (ulStack.length < indentLevel) {
+                        html += '<ul>';
+                        ulStack.push('</ul>');
+                    }
+                    if (ulStack.length === 0) {
+                        html += '<ul>';
+                        ulStack.push('</ul>');
+                    }
+
+                    // Remove the leading list marker and any other stray asterisks
+                    let listItemContent = trimmedLine.substring(1).trim().replace(/\*/g, '');
+                    html += `<li>${listItemContent}</li>`;
+                
+                // Otherwise, it's a paragraph
+                } else {
+                    // Remove any remaining stray asterisks from the paragraph
+                    let cleanParagraph = trimmedLine.replace(/\*/g, '');
+                    html += `<p class="justify-text">${cleanParagraph}</p>`;
+                    while (ulStack.length > 0) html += ulStack.pop(); // Reset list for new paragraph
+                }
+            });
+
+            // Close any remaining open lists
+            while (ulStack.length > 0) {
+                html += ulStack.pop();
+            }
+            return html;
+        }
+        
+        // Reusable Validation Function
+        async function validateTopic(topic, area) {
+            try {
+                const validationPrompt = `Evalúa si el tema "${topic}" está directamente relacionado y es apropiado para el área de conocimiento de "${area}". Responde únicamente con un objeto JSON: {"is_relevant": true} si es una relación válida, o {"is_relevant": false} si no lo es.`;
+                
+                let validationChatHistory = [{ role: "user", parts: [{ text: validationPrompt }] }];
+                const validationPayload = {
+                    contents: validationChatHistory,
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: { "is_relevant": { "type": "BOOLEAN" } }
+                        }
+                    }
+                };
+                const apiKey = "AIzaSyBs6-CunusWkKzwmNamJVDSKAVo90MOqEo"; 
+                const validationApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const validationResponse = await fetchWithExponentialBackoff(validationApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(validationPayload)
+                });
+                
+                if (!validationResponse.ok) throw new Error(`HTTP error! status: ${validationResponse.status}`);
+
+                const validationResult = await validationResponse.json();
+                const jsonText = validationResult.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (!jsonText) throw new Error('La respuesta de validación JSON está vacía.');
+                
+                const parsedJson = JSON.parse(jsonText);
+                return parsedJson.is_relevant;
+
+            } catch (error) {
+                console.error('Error durante la validación:', error);
+                contentOutputDiv.innerHTML = '<p class="text-red-500 text-center">Ocurrió un error en la validación. Por favor, inténtalo más tarde.</p>';
+                return null; // Return null to indicate an error occurred
+            }
+        }
+
+        async function handleRequest(action) {
+            const selectedOption = knowledgeAreaSelect.options[knowledgeAreaSelect.selectedIndex];
+            if (!selectedOption || !selectedOption.value) {
+                contentOutputDiv.innerHTML = '<p class="text-red-500 text-center">Por favor, seleccione un área de conocimiento.</p>';
+                return;
+            }
+            const area = selectedOption.text;
+            const topic = bookTopicInput.value.trim();
+            
+            if (!topic) {
+                const message = action === 'generate' ? 'Por favor, escribe un tema para generar contenido.' : 'Por favor, escribe un tema para buscar.';
+                contentOutputDiv.innerHTML = `<p class="text-red-500 text-center">${message}</p>`;
+                return;
+            }
+
+            loadingSpinner.classList.remove('hidden');
+            contentOutputDiv.innerHTML = '';
+
+            // --- Validation Step ---
+            const isRelevant = await validateTopic(topic, area);
+            if (isRelevant === null) { // Error occurred during validation
+                loadingSpinner.classList.add('hidden');
+                return;
+            }
+            if (isRelevant === false) {
+                contentOutputDiv.innerHTML = `<p class="text-red-500 text-center">Este tema no pertenece a esta área del conocimiento.</p>`;
+                loadingSpinner.classList.add('hidden');
+                return;
+            }
+            
+            // --- Content Generation or Search Step ---
+            try {
+                let prompt;
+                if (action === 'generate') {
+                    prompt = `Crea un esquema detallado para un libro de texto sobre el tema de "${area}" enfocado en "${topic}". Incluye una introducción y organiza el contenido en 3 capítulos. Cada capítulo debe tener 3 temas principales y cada tema debe tener 3 subtemas. Para los títulos, usa el formato "Capítulo X: Título del Capítulo", "Tema X.Y: Título del Tema", y "Subtema X.Y.Z: Título del Subtema". Para las listas, usa viñetas con un guion (-). El texto de todo el esquema debe estar justificado. Cada elemento debe ser una oración completa y descriptiva.`;
+                } else { // search
+                    prompt = `Proporciona un resumen detallado y preciso sobre el siguiente tema: ${topic}, en el contexto del área de ${area}.`;
+                }
+                
+                let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                const result = await response.json();
+                
+                if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    const generatedText = result.candidates[0].content.parts[0].text;
+                    contentOutputDiv.innerHTML = formatGeneratedContent(generatedText);
+                } else {
+                    const errorMessage = action === 'generate' ? 'No se pudo generar el contenido. Inténtalo de nuevo.' : 'No se pudo encontrar información sobre ese tema. Inténtalo de nuevo.';
+                    contentOutputDiv.innerHTML = `<p class="text-red-500 text-center">${errorMessage}</p>`;
+                }
+            } catch (error) {
+                console.error(`Error during ${action}:`, error);
+                contentOutputDiv.innerHTML = '<p class="text-red-500 text-center">Ocurrió un error. Por favor, inténtalo más tarde.</p>';
+            } finally {
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+
+        // Event listeners
+        generateBtn.addEventListener('click', () => handleRequest('generate'));
+        searchBtn.addEventListener('click', () => handleRequest('search'));
+
+    </script>
+</body>
+</html>
